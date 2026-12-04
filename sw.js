@@ -1,4 +1,4 @@
-const CACHE = 'midia-v6';
+const CACHE = 'midia-v7';
 const ARCHIVOS = [
   './', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png',
   './jspdf.umd.min.js'
