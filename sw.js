@@ -1,4 +1,4 @@
-const CACHE = 'midia-v7';
+const CACHE = 'midia-v9';
 const ARCHIVOS = [
   './', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png',
   './jspdf.umd.min.js'
@@ -16,6 +16,7 @@ self.addEventListener('activate', e => {
 // Red primero (para recibir actualizaciones); si no hay conexión, usa la copia guardada
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  if (new URL(e.request.url).origin !== self.location.origin) return; // Gemini y otras webs: sin guardar en caché
   e.respondWith(
     fetch(e.request).then(r => {
       const copia = r.clone();
